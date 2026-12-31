@@ -11,6 +11,7 @@ I build open-source tools for code review. I work in **JavaScript**, **TypeScrip
 
 | Project | What changed |
 | --- | --- |
+| [Planning with Files #438](https://github.com/OthmanAdi/planning-with-files/pull/438) | Fixed Git Bash hooks that missed Python when a WindowsApps alias came first on `PATH`. Shipped in [v3.37.3](https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.3). |
 | [Translate Toolkit #6893](https://github.com/translate/translate/pull/6893) | Added `resx2po --monolingual` so a resource like `InsertCard` keeps the same translation key across languages. |
 | [eslint-plugin-lit #293](https://github.com/43081j/eslint-plugin-lit/pull/293) | Fixed false positives on static HTML tag names. Mutable tags still trigger the rule. |
 
