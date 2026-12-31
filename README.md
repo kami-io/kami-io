@@ -11,6 +11,7 @@ I build open-source tools for code review. I work in **JavaScript**, **TypeScrip
 
 | Project | What changed |
 | --- | --- |
+| [vis-network #2689](https://github.com/visjs/vis-network/pull/2689) | Fixed DOT imports so `DiGraph` and `NODE` work while node IDs `A` and `a` stay distinct. Shipped in [v10.3.22](https://github.com/visjs/vis-network/releases/tag/v10.3.22). |
 | [Planning with Files #438](https://github.com/OthmanAdi/planning-with-files/pull/438) | Fixed Git Bash hooks that missed Python when a WindowsApps alias came first on `PATH`. Shipped in [v3.37.3](https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.3). |
 | [fastavro #987](https://github.com/fastavro/fastavro/pull/987) | Fixed mypy errors when using `fastavro.reader` and its aliases in type annotations. |
 | [Translate Toolkit #6893](https://github.com/translate/translate/pull/6893) | Added `resx2po --monolingual` so a resource like `InsertCard` keeps the same translation key across languages. |
