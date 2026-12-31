@@ -5,26 +5,37 @@
   <img src="media/hero.webp" width="100%" alt="KAMI · A traveler in red faces a white dragon beneath a red moon">
 </picture>
 
-I build tools for AI coding agents. I like questions you can answer with a line of code, a test result or a commit.
+I build open-source tools for code review. I work in **JavaScript**, **TypeScript** and **Python**.
+
+## Merged upstream
+
+| Project | What changed |
+| --- | --- |
+| [Translate Toolkit #6893](https://github.com/translate/translate/pull/6893) | Added `resx2po --monolingual` so a resource like `InsertCard` keeps the same translation key across languages. |
+| [eslint-plugin-lit #293](https://github.com/43081j/eslint-plugin-lit/pull/293) | Fixed false positives on static HTML tag names. Mutable tags still trigger the rule. |
+
+## [PatchFilm](https://github.com/kami-io/patchfilm)
+
+Turn a Git diff and the output of a check into a three-scene animation. The browser editor, CLI and agent skill share one SVG renderer.
+
+<a href="https://kami-io.github.io/patchfilm/#lit">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kami-io/patchfilm/main/media/lit-still.svg">
+    <img src="https://raw.githubusercontent.com/kami-io/patchfilm/main/media/lit.svg" width="100%" alt="Lit reports two errors on one button. After a change to the lint rule, the same code has no errors.">
+  </picture>
+</a>
+
+[Edit this film](https://kami-io.github.io/patchfilm/#lit) · [Check the two runs](https://github.com/kami-io/patchfilm/tree/main/examples#one-button-two-false-positives) · [Read the source](https://github.com/kami-io/patchfilm)
 
 ## [Before You PR](https://github.com/kami-io/before-you-pr)
 
-Four small checks for the moments when a pull request can go sideways. Each runs on its own, in a terminal or through an agent.
+Four skills for coding agents and the terminal. [Test Delta](https://github.com/kami-io/before-you-pr/tree/main/skills/test-delta) catches a missing test even when the total stays the same. [Review Drift](https://github.com/kami-io/before-you-pr/tree/main/skills/review-drift) shows what needs another look after a rebase.
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kami-io/before-you-pr/main/media/demo-still.webp">
-  <img src="https://raw.githubusercontent.com/kami-io/before-you-pr/main/media/demo.webp" width="100%" alt="Four offline examples. A similar pull request, a prior approval rule, a missing test and a changed file after a rebase.">
-</picture>
+<a href="https://github.com/kami-io/before-you-pr#try-it-offline">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kami-io/before-you-pr/main/media/demo-still.webp">
+    <img src="https://raw.githubusercontent.com/kami-io/before-you-pr/main/media/demo.webp" width="100%" alt="Four checks find a similar pull request, a prior approval rule, a missing test and a changed file after a rebase.">
+  </picture>
+</a>
 
-[Watch the demo](https://github.com/kami-io/before-you-pr/blob/main/media/demo.mp4) · [Try it offline](https://github.com/kami-io/before-you-pr#try-it-offline) · [Read the code](https://github.com/kami-io/before-you-pr/tree/main/skills)
-
-| When | Ask |
-| --- | --- |
-| [Issue Overlap](https://github.com/kami-io/before-you-pr/tree/main/skills/issue-overlap) | Is someone already working on this? |
-| [Contribution Rules](https://github.com/kami-io/before-you-pr/tree/main/skills/contribution-rules) | Does this project need approval first? |
-| [Test Delta](https://github.com/kami-io/before-you-pr/tree/main/skills/test-delta) | Did that failing test pass or disappear? |
-| [Review Drift](https://github.com/kami-io/before-you-pr/tree/main/skills/review-drift) | What changed since the last review? |
-
-```sh
-npx skills add kami-io/before-you-pr --list
-```
+[Run the offline demo](https://github.com/kami-io/before-you-pr#try-it-offline) · [Explore all four skills](https://github.com/kami-io/before-you-pr/tree/main/skills) · [Watch the walkthrough](https://github.com/kami-io/before-you-pr/blob/main/media/demo.mp4)
