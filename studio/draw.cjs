@@ -340,6 +340,15 @@ function emblem(id, x, y, side, color) {
     fill('M9 29L54 11Q57 10 56 15L49 50Q48 54 44 51L30 40L23 46L22 36L46 18L18 33L10 32Q6 31 9 29', '#fff') +
     fill('M22 36L46 18L28 38L23 46Z', '#b7ddfb');
   const labels = {
+    vue:
+      fill('M3 9H16L32 36L48 9H61L32 58Z', '#48e4ae') +
+      fill('M16 9H26L32 19L38 9H48L32 36Z', '#aec4e4'),
+    excel:
+      rect(14, 8, 39, 49, 5, '#d6ffef') +
+      rect(14, 8, 39, 14, 5, '#2eb880') +
+      line('M23 32H45M23 41H45M23 50H45M34 24V52', '#14634c', 2.8) +
+      rect(3, 18, 30, 30, 5, '#0f865a') +
+      line('M11 25L24 41M24 25L11 41', white, 3.8),
     telegram: circle(32, 32, 31.7, 'url(#badge)') + plane,
     crop:
       fill('M16 9H38L49 20V54H16Z', white) +
@@ -372,7 +381,7 @@ function emblem(id, x, y, side, color) {
   };
   return g(
     'translate(' + x + ' ' + y + ') scale(' + n(side / 64) + ')',
-    (id === 'telegram'
+    (id === 'telegram' || id === 'vue'
       ? ''
       : rect(1, 1, 62, 62, 16, 'url(#badge)', 1, 'stroke="#ffffff" stroke-opacity=".35"')) + labels[id],
   );
@@ -537,6 +546,40 @@ function arcLabel(label) {
     '<textPath href="#arc" startOffset="50%">' + label + '</textPath></text>'
   );
 }
+// Use a real example from each regression test. The complete result stays visible at rest.
+function exampleCard([id, name, sub, , num, c], still) {
+  const vue = id === 'vue';
+  const label = vue ? 'v-for' : '1904 calendar';
+  const result = vue ? '[key.value]' : '1904-03-01';
+  const border = 'stroke="#fff" stroke-opacity=".22"';
+  const end = 'text-anchor="end"';
+  const pane =
+    rect(302, 26, 266, 136, 15, '#060d1a', 0.9, border) +
+    seq(3, (i) => circle(324 + 14 * i, 46, 4, ['#ff8366', '#ffd667', '#56dca1'][i])) +
+    text(548, 52, label, 18, '#e1e9fa', end) +
+    line('M303 65H567', '#ffffff', 1, 0.16) +
+    text(323, 96, vue ? "key = ref('name')" : 'Serial 60', 20, '#ced9e9') +
+    '<g class="output">' +
+    rect(317, 106, 235, 43, 8, c, 0.17) +
+    line('M332 127h18m-7 -7 7 7-7 7', c, 2.5) +
+    text(365, 136, result, 25, white, bold) +
+    '</g>';
+  const body =
+    fields(596, 190, c) +
+    rect(0, 0, 596, 190, 0, '#070e18', 0.31) +
+    emblem(id, 28, 32, 54, c) +
+    text(96, 56, name, 32, white, bold + ' letter-spacing="-.8"') +
+    text(96, 84, sub, 21, '#e0edfe') +
+    merge(35, 122, 1.04) +
+    text(68, 140, 'Merged  #' + num, 22, '#ebd6ff', bold) +
+    pane;
+  const css = '.output{animation:resolve 5s ease-in-out infinite}' +
+    '@keyframes resolve{0%,76%,100%{opacity:1}86%{opacity:.55;transform:translateY(3px)}}';
+  const title = vue
+    ? 'Vue Language Tools uses the ref value for computed v-for keys'
+    : 'Excel MCP Server exports serial 60 as March 1, 1904 in a 1904 workbook';
+  canvas(id + '-link', title + ' · Merged #' + num, 596, 190, body, paints(c), css, still, 24);
+}
 function tile([id, name, sub, repo, num, c], wide = false) {
   const w = wide ? 620 : 310,
     h = 113;
@@ -612,7 +655,11 @@ function quote(id, c, lines, owner, project) {
 }
 for (const project of projects.slice(0, 3))
   for (const wide of [false, true]) for (const still of [false, true]) featured(project, wide, still);
-for (const project of projects) tile(project);
+for (const project of projects) {
+  if (project[0] === 'vue' || project[0] === 'excel') {
+    for (const still of [false, true]) exampleCard(project, still);
+  } else tile(project);
+}
 const curved = projects.find(([id]) => id === 'curved');
 tile(curved, true);
 for (const mobile of [false, true]) curvedQuote(curved, mobile);
@@ -934,6 +981,8 @@ function bay(still) {
     [1038, 310, 1.03],
     [1208, 340, 1.48],
     [668, 354, 1.22],
+    [205, 318, 0.65],
+    [1116, 286, 0.57],
   ];
   const spots = projects.map((p, i) =>
     i < places.length ? places[i] : [190 + (((i - places.length) * 179) % 977), 383 - (i % 3) * 36, 0.63],
@@ -984,9 +1033,9 @@ function submission(id, title, label) {
         fill('M26 56L42 30H58L42 56Z', '#fbbc04') +
         fill('M42 56L50 43L58 56Z', '#34a853'),
     ],
-    vue: [
-      '#42d392',
-      fill('M1 7H14L32 37L50 7H63L32 58Z', '#42d392') + fill('M14 7H25L32 18L39 7H50L32 37Z', '#899fbc'),
+    adobe: [
+      '#f04835',
+      fill('M1 5H25L1 59ZM39 5H63V59ZM32 25L47 59H37L33 49H21Z', '#ff533e'),
     ],
     vercel: ['#abb7de', fill('M2 54L32 5L62 54Z', white)],
   };
@@ -1003,6 +1052,6 @@ function submission(id, title, label) {
 [
   ['vscode', 'Microsoft', 'VS Code LSP'],
   ['google', 'Google Fonts', 'ufo2ft'],
-  ['vue', 'Vue', 'Language Tools'],
+  ['adobe', 'Adobe', 'AFDKO'],
   ['vercel', 'Vercel', 'styled-jsx'],
 ].forEach(([id, title, label]) => submission(id, title, label));
