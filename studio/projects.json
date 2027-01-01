@@ -1,0 +1,37 @@
+[
+  [
+    "telegram",
+    "Telegram",
+    "for macOS",
+    "TelegramMessenger/telegram-macos",
+    9741,
+    "#25b7ff",
+    "Translations can reorder",
+    "names and counts safely."
+  ],
+  [
+    "crop",
+    "fpdf2",
+    "SVG rendering",
+    "py-pdf/fpdf2",
+    2469,
+    "#f16036",
+    "Cropped images fill the",
+    "frame without gaps."
+  ],
+  [
+    "nodes",
+    "vis-network",
+    "Graph imports",
+    "visjs/vis-network",
+    2689,
+    "#25d3b1",
+    "“A” and “a” stay distinct",
+    "in imported graphs."
+  ],
+  ["planning", "Planning with Files", "Git Bash", "OthmanAdi/planning-with-files", 438, "#f59245"],
+  ["check", "pytest-check", "Python", "okken/pytest-check", 246, "#28a3ef"],
+  ["lit", "ESLint · Lit", "JavaScript", "43081j/eslint-plugin-lit", 293, "#9682ff"],
+  ["translate", "Translate Toolkit", "Localization", "translate/translate", 6893, "#f95585"],
+  ["avro", "fastavro", "Python", "fastavro/fastavro", 987, "#27bdb7"]
+]
