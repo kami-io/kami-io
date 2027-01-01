@@ -13,13 +13,25 @@ I build open-source tools for code review. I work in **JavaScript**, **TypeScrip
 | --- | --- |
 | [vis-network #2689](https://github.com/visjs/vis-network/pull/2689) | Fixed DOT imports so `DiGraph` and `NODE` work while node IDs `A` and `a` stay distinct. Shipped in [v10.3.22](https://github.com/visjs/vis-network/releases/tag/v10.3.22). |
 | [Planning with Files #438](https://github.com/OthmanAdi/planning-with-files/pull/438) | Fixed Git Bash hooks that missed Python when a WindowsApps alias came first on `PATH`. Shipped in [v3.37.3](https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.3). |
+| [fpdf2 #2469](https://github.com/py-pdf/fpdf2/pull/2469) | Fixed SVG `slice` cropping. A square image now fills a 100 × 50 frame without leaving blank margins. [Contributor credit](https://github.com/py-pdf/fpdf2/pull/2516). |
+| [pytest-check #246](https://github.com/okken/pytest-check/pull/246) | Fixed the failure limit so a test and its helper threads report the first failures together. |
 | [fastavro #987](https://github.com/fastavro/fastavro/pull/987) | Fixed mypy errors when using `fastavro.reader` and its aliases in type annotations. |
+
+<details>
+<summary>More merged changes</summary>
+
+| Project | What changed |
+| --- | --- |
 | [Translate Toolkit #6893](https://github.com/translate/translate/pull/6893) | Added `resx2po --monolingual` so a resource like `InsertCard` keeps the same translation key across languages. |
 | [eslint-plugin-lit #293](https://github.com/43081j/eslint-plugin-lit/pull/293) | Fixed false positives on static HTML tag names. Mutable tags still trigger the rule. |
 
+</details>
+
 ## [PatchFilm](https://github.com/kami-io/patchfilm)
 
-Turn a Git diff and the output of a check into a three-scene animation. The browser editor, CLI and agent skill share one SVG renderer.
+Turn a Git diff and test output into a three-scene animation. The browser editor, CLI and agent skill use the same SVG renderer.
+
+[Version 1.3.0](https://github.com/kami-io/patchfilm/releases/tag/v1.3.0) keeps edits near the end of long lines in view. You can see `false` change to `true` even after a long, identical prefix.
 
 <a href="https://kami-io.github.io/patchfilm/#lit">
   <picture>
