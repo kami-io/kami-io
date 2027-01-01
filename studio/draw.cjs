@@ -364,6 +364,11 @@ function emblem(id, x, y, side, color) {
     translate:
       text(22, 33, 'A', 29, white, center + ' ' + bold) + text(42, 49, '文', 26, white, center + ' ' + bold),
     avro: seq(3, (i) => fill('M11 ' + (19 + i * 11) + 'l21 -10 21 10 -21 10Z', white, 1 - i * 0.22)),
+    curved:
+      line('M9 49Q32 24 55 49', white, 2.5) +
+      circle(9, 49, 3.5, white) +
+      circle(55, 49, 3.5, white) +
+      fill('M18 11H46V20H43L41 15H35V32H38V35H26V32H29V15H23L21 20H18Z', white),
   };
   return g(
     'translate(' + x + ' ' + y + ') scale(' + n(side / 64) + ')',
@@ -522,8 +527,18 @@ function featured([id, name, sub, repo, num, c, a, b], wide, still) {
     29,
   );
 }
-function tile([id, name, sub, repo, num, c]) {
-  const w = 310,
+function arcLabel(label) {
+  const d = 'M0 72 Q116 -28 232 72';
+  return (
+    line(d, '#ffd6da', 1.5, 0.75, 'id="arc"') +
+    circle(0, 72, 4, '#ffd6da') +
+    circle(232, 72, 4, '#ffd6da') +
+    '<text fill="#fff" font-size="24" letter-spacing="3.5" dy="-6" ' + center + ' ' + bold + '>' +
+    '<textPath href="#arc" startOffset="50%">' + label + '</textPath></text>'
+  );
+}
+function tile([id, name, sub, repo, num, c], wide = false) {
+  const w = wide ? 620 : 310,
     h = 113;
   const body =
     fields(w, h, c) +
@@ -538,8 +553,37 @@ function tile([id, name, sub, repo, num, c]) {
       bold + ' letter-spacing="-.65"',
     ) +
     merge(94, 66, 0.81) +
-    text(118, 80, 'Merged  #' + num, 19, '#e7d2ff');
-  canvas(id + '-link', name + ' · Merged #' + num, w, h, body, paints(c), '', false, 20);
+    text(118, 80, 'Merged  #' + num, 19, '#e7d2ff') +
+    (wide ? g('translate(342 23)', arcLabel(sub)) : '');
+  canvas(id + (wide ? '-link-wide' : '-link'), name + ' · Merged #' + num, w, h, body, paints(c), '', false, 20);
+}
+function curvedQuote([id, name, sub, repo, num, c], mobile) {
+  const w = mobile ? 550 : 1100,
+    h = mobile ? 260 : 219;
+  const lines = mobile
+    ? [
+        'The renderer-proxy approach is a',
+        'good solution, particularly because',
+        'it preserves matplotlib’s native',
+        'metrics and backend-specific behavior.”',
+      ]
+    : [
+        'The renderer-proxy approach is a good solution,',
+        'particularly because it preserves matplotlib’s native',
+        'metrics and backend-specific behavior.”',
+      ];
+  const body =
+    fields(w, h, c) +
+    rect(0, 0, w, h, 0, '#080e15', 0.56) +
+    text(32, 70, '“', 72, '#fff5cd', 'class="serif"') +
+    lines.map((s, i) => text(77, 49 + i * 32, s, mobile ? 23 : 26, white, 'font-weight="600"')).join('') +
+    (mobile ? '' : g('translate(797 42)', arcLabel(sub))) +
+    line('M29 ' + (h - 84) + 'H' + (w - 29), '#fff', 1, 0.26) +
+    emblem(id, 31, h - 68, 46, c) +
+    text(92, h - 38, '@thiebes', 22, white, bold) +
+    text(w - 34, h - 38, name + '  #' + num, 20, '#e2e8f1', 'text-anchor="end"');
+  const title = '“' + lines.join(' ') + ' · @thiebes';
+  canvas(id + '-quote' + (mobile ? '-mobile' : ''), title, w, h, body, paints(c), '', false, 26);
 }
 function quote(id, c, lines, owner, project) {
   const w = 550,
@@ -568,7 +612,10 @@ function quote(id, c, lines, owner, project) {
 }
 for (const project of projects.slice(0, 3))
   for (const wide of [false, true]) for (const still of [false, true]) featured(project, wide, still);
-projects.forEach(tile);
+for (const project of projects) tile(project);
+const curved = projects.find(([id]) => id === 'curved');
+tile(curved, true);
+for (const mobile of [false, true]) curvedQuote(curved, mobile);
 quote(
   'planning',
   '#f87542',
@@ -578,7 +625,7 @@ quote(
 );
 quote('check', '#2987fa', ['Thanks, this works well.”'], '@okken', 'pytest-check');
 
-// The eight floating tōrō are drawn from the merge records, one per pull request.
+// Each floating tōrō represents one merged pull request.
 function pagoda(x, y, s) {
   let body = rect(-20, -164, 40, 164, 1, '#21101a') + line('M0 -240V-156', '#0b0b16', 4);
   body += seq(7, (i) => line('M-6 ' + (-225 + i * 5) + 'h12', '#130d15', 3));
@@ -886,9 +933,10 @@ function bay(still) {
     [900, 357, 1.34],
     [1038, 310, 1.03],
     [1208, 340, 1.48],
+    [668, 354, 1.22],
   ];
   const spots = projects.map((p, i) =>
-    i < places.length ? places[i] : [190 + (((i - 8) * 179) % 977), 383 - (i % 3) * 36, 0.63],
+    i < places.length ? places[i] : [190 + (((i - places.length) * 179) % 977), 383 - (i % 3) * 36, 0.63],
   );
   scene += spots
     .sort((a, b) => a[1] - b[1])

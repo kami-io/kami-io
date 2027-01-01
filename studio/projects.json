@@ -33,5 +33,6 @@
   ["check", "pytest-check", "Python", "okken/pytest-check", 246, "#28a3ef"],
   ["lit", "ESLint · Lit", "JavaScript", "43081j/eslint-plugin-lit", 293, "#9682ff"],
   ["translate", "Translate Toolkit", "Localization", "translate/translate", 6893, "#f95585"],
-  ["avro", "fastavro", "Python", "fastavro/fastavro", 987, "#27bdb7"]
+  ["avro", "fastavro", "Python", "fastavro/fastavro", 987, "#27bdb7"],
+  ["curved", "Curved Text", "Matplotlib", "thiebes/curved-text", 93, "#e65a8a"]
 ]
