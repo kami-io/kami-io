@@ -32,7 +32,7 @@ I build **[PatchFilm](https://github.com/kami-io/patchfilm)** and **[Before You 
 >
 > [@OthmanAdi](https://github.com/OthmanAdi/planning-with-files/pull/438#issuecomment-8256988550) · Released in [Planning with Files v3.37.3](https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.3)
 
-**Recent submissions** · [Microsoft VS Code language server](https://github.com/microsoft/vscode-languageserver-node/pull/2012) · [Google Fonts](https://github.com/googlefonts/ufo2ft/pull/1031) · [Azure CLI tools](https://github.com/Azure/azure-cli-dev-tools/pull/567) · [Vercel styled-jsx](https://github.com/vercel/styled-jsx/pull/870)
+**Recent submissions** · [Telegram for macOS](https://github.com/TelegramMessenger/telegram-macos/pull/9741) · [VS Code LSP](https://github.com/microsoft/vscode-languageserver-node/pull/2012) · [Smithy Python](https://github.com/smithy-lang/smithy-python/pull/1092) · [Google Fonts](https://github.com/googlefonts/ufo2ft/pull/1031) · [Azure CLI](https://github.com/Azure/azure-cli-dev-tools/pull/567) · [Vercel styled-jsx](https://github.com/vercel/styled-jsx/pull/870)
 
 ## Tools I build
 
