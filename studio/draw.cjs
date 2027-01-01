@@ -1012,6 +1012,25 @@ bay(false);
 bay(true);
 
 function submission(id, title, label) {
+  const spiral = (t0, t1, steps) => {
+    const tMax = 3.65 * Math.PI,
+      rot = -0.35 * Math.PI;
+    const pts = Array.from({ length: steps + 1 }, (_, i) => {
+      const t = t0 + ((t1 - t0) * i) / steps,
+        r = 4.2 + (22 * t) / tMax,
+        a = t + rot;
+      return [35 + r * cos(a), 31.87 + r * sin(a)];
+    });
+    let d = 'M' + n(pts[0][0]) + ' ' + n(pts[0][1]);
+    for (let i = 1; i < pts.length - 2; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) / 2,
+        my = (pts[i][1] + pts[i + 1][1]) / 2;
+      d += 'Q' + n(pts[i][0]) + ' ' + n(pts[i][1]) + ' ' + n(mx) + ' ' + n(my);
+    }
+    const prev = pts[pts.length - 2],
+      last = pts[pts.length - 1];
+    return d + 'Q' + n(prev[0]) + ' ' + n(prev[1]) + ' ' + n(last[0]) + ' ' + n(last[1]);
+  };
   const marks = {
     vscode: [
       '#39b7ff',
@@ -1038,6 +1057,36 @@ function submission(id, title, label) {
       fill('M1 5H25L1 59ZM39 5H63V59ZM32 25L47 59H37L33 49H21Z', '#ff533e'),
     ],
     vercel: ['#abb7de', fill('M2 54L32 5L62 54Z', white)],
+    docker: [
+      '#2496ed',
+      rect(21, 8, 10, 8, 1.6, '#8ad8ff') +
+        seq(3, (i) => rect(9 + i * 12, 18, 10, 8, 1.6, '#47b5ff')) +
+        seq(4, (i) => rect(9 + i * 12, 28, 10, 8, 1.6, '#2496ed')) +
+        line('M5 45.5Q14 41.5 23 45.5T41 45.5T59 45.5', '#38b6ff', 4.2, 1, 'stroke-linecap="round"') +
+        line('M8 54Q16 50.5 24 54T40 54T56 54', '#8ad8ff', 3.4, 0.68, 'stroke-linecap="round"'),
+    ],
+    vite: [
+      '#a87cff',
+      fill('M5 12L26 18.2L19.2 30H29.7L28.3 47.4H32.2V58Z', '#8b5cf6') +
+        fill('M59 12L37.1 18.5L36.9 20H46.7L32 47.4V58Z', '#22b8f0') +
+        fill('M36.5 5L23.5 27.5H32.5L31 44L42.5 22.5H34Z', '#76ecff') +
+        fill('M36.5 5L23.5 27.5H32.5L34 22.5Z', '#eefcff'),
+    ],
+    grafana: [
+      '#ff7b24',
+      line(spiral(2.4 * Math.PI, 3.65 * Math.PI, 18), '#f05a1a', 5.4, 1, 'stroke-linecap="round"') +
+        line(spiral(1.2 * Math.PI, 2.45 * Math.PI, 18), '#ff871f', 5, 1, 'stroke-linecap="round"') +
+        line(spiral(0, 1.25 * Math.PI, 18), '#ffbe3b', 4.6, 1, 'stroke-linecap="round"'),
+    ],
+    salesforce: [
+      '#00a1e0',
+      rect(14.5, 37, 35, 14, 0, '#00a1e0') +
+        circle(14.5, 40.5, 10.5, '#00a1e0') +
+        circle(25, 27, 13, '#00a1e0') +
+        circle(39.5, 29.5, 11.5, '#00a1e0') +
+        circle(49.5, 40.5, 10.5, '#00a1e0') +
+        line('M16.7 23.1A9.2 9.2 0 0 1 30.3 19.5', '#89e4ff', 2.6, 0.72, 'stroke-linecap="round"'),
+    ],
   };
   const [color, mark] = marks[id];
   const body =
@@ -1054,4 +1103,8 @@ function submission(id, title, label) {
   ['google', 'Google Fonts', 'ufo2ft'],
   ['adobe', 'Adobe', 'AFDKO'],
   ['vercel', 'Vercel', 'styled-jsx'],
+  ['docker', 'Docker', 'CLI'],
+  ['vite', 'Vite', 'plugin-rsc'],
+  ['grafana', 'Grafana', 'Cog'],
+  ['salesforce', 'Salesforce', 'LWC ESLint'],
 ].forEach(([id, title, label]) => submission(id, title, label));
