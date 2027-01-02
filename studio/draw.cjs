@@ -350,6 +350,7 @@ function emblem(id, x, y, side, color) {
       rect(3, 18, 30, 30, 5, '#0f865a') +
       line('M11 25L24 41M24 25L11 41', white, 3.8),
     telegram: circle(32, 32, 31.7, 'url(#badge)') + plane,
+    tweb: circle(32, 32, 31.7, 'url(#badge)') + plane,
     crop:
       fill('M16 9H38L49 20V54H16Z', white) +
       fill('M38 9V21H49', '#fdad99') +
@@ -381,7 +382,7 @@ function emblem(id, x, y, side, color) {
   };
   return g(
     'translate(' + x + ' ' + y + ') scale(' + n(side / 64) + ')',
-    (id === 'telegram' || id === 'vue'
+    (id === 'telegram' || id === 'tweb' || id === 'vue'
       ? ''
       : rect(1, 1, 62, 62, 16, 'url(#badge)', 1, 'stroke="#ffffff" stroke-opacity=".35"')) + labels[id],
   );
@@ -580,6 +581,199 @@ function exampleCard([id, name, sub, , num, c], still) {
     : 'Excel MCP Server exports serial 60 as March 1, 1904 in a 1904 workbook';
   canvas(id + '-link', title + ' · Merged #' + num, 596, 190, body, paints(c), css, still, 24);
 }
+// Vector glyphs for the Telegram Web K search-hint demo (no platform emoji font dependency).
+function popper(cx, cy, size, alpha = 1) {
+  const s = n(size / 24);
+  const cone =
+    fill('M-8.8 8.5 Q-9.4 9.4 -8.5 8.8 L3.2 2.8 L-2.4 -2.8 Z', '#ffbe47') +
+    fill('M-6.75 4.88 L-5.39 2.48 L-2.26 5.62 L-4.74 6.9 Z', '#f25444') +
+    fill('M-4.3 0.56 L-3.22 -1.36 L1.71 3.57 L-0.27 4.59 Z', '#f25444') +
+    '<ellipse cx="0.4" cy="0" rx="3.96" ry="1.45" transform="rotate(45 0.4 0)" fill="#7d2218" stroke="#ffe49e" stroke-width="0.9"/>';
+  const burst =
+    line('M1.5 -1.8 Q5.2 -6.8 9.4 -5.2', '#ffd866', 1.55, 1, 'stroke-linecap="round"') +
+    line('M3 0.5 Q7.5 -1.2 10 2.6', '#48d8ff', 1.55, 1, 'stroke-linecap="round"') +
+    circle(3, -7.8, 1.45, '#ff6685') +
+    circle(9.5, -1.2, 1.35, '#56e8a8') +
+    circle(5.5, 4.6, 1.15, '#ff945c') +
+    fill('M8.5 -10.7 L9.1 -9.1 L10.7 -8.5 L9.1 -7.9 L8.5 -6.3 L7.9 -7.9 L6.3 -8.5 L7.9 -9.1 Z', '#fff2ad');
+  return (
+    '<g transform="translate(' +
+    n(cx) +
+    ' ' +
+    n(cy) +
+    ') scale(' +
+    s +
+    ')"' +
+    (alpha < 1 ? ' opacity="' + alpha + '"' : '') +
+    '>' +
+    cone +
+    burst +
+    '</g>'
+  );
+}
+function acute(cx, baseY, size, color = '#ffd875', alpha = 1) {
+  const k = size / 26;
+  const d =
+    'M' +
+    n(cx - 1.4 * k) +
+    ' ' +
+    n(baseY - 16.4 * k) +
+    ' L' +
+    n(cx + 2 * k) +
+    ' ' +
+    n(baseY - 21.4 * k) +
+    ' L' +
+    n(cx + 4.3 * k) +
+    ' ' +
+    n(baseY - 20.1 * k) +
+    ' L' +
+    n(cx - 0.1 * k) +
+    ' ' +
+    n(baseY - 15.8 * k) +
+    ' Z';
+  return fill(d, color, alpha);
+}
+function accentE(cx, baseY, size, color = white, mark = '#ffd875', alpha = 1, weight = '') {
+  const opt = center + (weight ? ' ' + weight : '') + (alpha < 1 ? ' opacity="' + alpha + '"' : '');
+  return text(n(cx), n(baseY), 'e', size, color, opt) + acute(cx, baseY, size, mark, alpha);
+}
+function loupe(cx, cy, r = 5.2, color = '#8ab8d8') {
+  const o = n(r * 0.73);
+  return (
+    '<circle cx="' +
+    n(cx) +
+    '" cy="' +
+    n(cy) +
+    '" r="' +
+    n(r) +
+    '" fill="none" stroke="' +
+    color +
+    '" stroke-width="1.9"/>' +
+    line(
+      'M' + n(cx + o) + ' ' + n(cy + o) + 'l' + n(r * 0.78) + ' ' + n(r * 0.78),
+      color,
+      1.9,
+      1,
+      'stroke-linecap="round"',
+    )
+  );
+}
+const dots = (cx, cy, color = '#9ee7ff') => seq(3, (i) => circle(cx + (i - 1) * 10, cy, 2.3, color));
+// Real stringMiddleOverflow(query, 18) examples from PR #814: # + 10 party poppers and 10 decomposed e + acute.
+function twebCard([id, name, sub, , num, c], mobile, still) {
+  const w = mobile ? 596 : 1192,
+    h = mobile ? 356 : 190;
+  const border = 'stroke="#fff" stroke-opacity=".22"';
+  const clipBox = 'stroke="#ffffff" stroke-opacity=".16" stroke-dasharray="3 3"';
+  const end = 'text-anchor="end"';
+  const px = mobile ? 28 : 302,
+    py = mobile ? 96 : 26,
+    pw = mobile ? 540 : 862,
+    ph = mobile ? 234 : 136;
+  const chrome =
+    rect(px, py, pw, ph, 15, '#060d1a', 0.9, border) +
+    seq(3, (i) => circle(px + 22 + 14 * i, py + 20, 4, ['#ff8366', '#ffd667', '#56dca1'][i])) +
+    text(px + pw - 20, py + 26, 'No results · search hint', 18, '#e1e9fa', end) +
+    line('M' + (px + 1) + ' ' + (py + 39) + 'H' + (px + pw - 1), '#ffffff', 1, 0.16);
+  const emojiIn = mobile
+    ? loupe(65, 156, 5.2) +
+      text(91, 165, '#', 20, '#ced9e9', 'font-weight="600"') +
+      [120, 146, 172].map((x) => popper(x, 157, 20)).join('') +
+      '<g class="clipped">' +
+      rect(189, 143, 108, 28, 6, '#ffffff', 0.04, clipBox) +
+      [204, 230, 256, 282].map((x) => popper(x, 157, 20, 0.28)).join('') +
+      '</g>' +
+      [314, 340, 366].map((x) => popper(x, 157, 20)).join('') +
+      text(544, 163, 'emoji', 16, '#8eb2cf', end)
+    : loupe(339, 86, 5.2) +
+      text(365, 95, '#', 20, '#ced9e9', 'font-weight="600"') +
+      [392, 416, 440].map((x) => popper(x, 87, 20)).join('') +
+      '<g class="clipped">' +
+      rect(456, 73, 100, 28, 6, '#ffffff', 0.04, clipBox) +
+      [470, 494, 518, 542].map((x) => popper(x, 87, 20, 0.28)).join('') +
+      '</g>' +
+      [572, 596, 620].map((x) => popper(x, 87, 20)).join('') +
+      text(714, 93, 'emoji', 15, '#8eb2cf', end);
+  const emojiOut = mobile
+    ? '<g class="output">' +
+      rect(43, 176, 510, 43, 8, c, 0.17) +
+      line('M58 197h18m-7 -7 7 7-7 7', c, 2.5) +
+      text(91, 206, '#', 25, white, bold) +
+      [134, 170, 206].map((x) => popper(x, 197.5, 25)).join('') +
+      dots(248, 204) +
+      [290, 326, 362].map((x) => popper(x, 197.5, 25)).join('') +
+      '</g>'
+    : '<g class="output">' +
+      rect(317, 106, 402, 43, 8, c, 0.17) +
+      line('M332 127h18m-7 -7 7 7-7 7', c, 2.5) +
+      text(365, 136, '#', 25, white, bold) +
+      [406, 440, 474].map((x) => popper(x, 127.5, 25)).join('') +
+      dots(516, 134) +
+      [558, 592, 626].map((x) => popper(x, 127.5, 25)).join('') +
+      '</g>';
+  const accentIn = mobile
+    ? loupe(65, 253, 5.2) +
+      [98, 124, 150, 176].map((x) => accentE(x, 263, 21, '#e8f2ff', '#ffd875', 1, 'font-weight="600"')).join('') +
+      '<g class="clipped">' +
+      rect(191, 240, 82, 28, 6, '#ffffff', 0.04, clipBox) +
+      [206, 232, 258].map((x) => accentE(x, 263, 21, '#e8f2ff', '#ffd875', 0.28, 'font-weight="600"')).join('') +
+      '</g>' +
+      [288, 314, 340].map((x) => accentE(x, 263, 21, '#e8f2ff', '#ffd875', 1, 'font-weight="600"')).join('') +
+      text(530, 260, 'e +', 16, '#8eb2cf', end) +
+      acute(538, 264, 20, '#ffd875')
+    : loupe(769, 86, 5.2) +
+      [802, 826, 850, 874].map((x) => accentE(x, 96, 21, '#e8f2ff', '#ffd875', 1, 'font-weight="600"')).join('') +
+      '<g class="clipped">' +
+      rect(889, 73, 76, 28, 6, '#ffffff', 0.04, clipBox) +
+      [903, 927, 951].map((x) => accentE(x, 96, 21, '#e8f2ff', '#ffd875', 0.28, 'font-weight="600"')).join('') +
+      '</g>' +
+      [980, 1004, 1028].map((x) => accentE(x, 96, 21, '#e8f2ff', '#ffd875', 1, 'font-weight="600"')).join('') +
+      text(1131, 93, 'e +', 15, '#8eb2cf', end) +
+      acute(1139, 98, 19, '#ffd875');
+  const accentOut = mobile
+    ? '<g class="output">' +
+      rect(43, 273, 510, 43, 8, c, 0.17) +
+      line('M58 294h18m-7 -7 7 7-7 7', c, 2.5) +
+      [98, 130, 162, 194].map((x) => accentE(x, 305, 26, white, '#ffd875', 1, bold)).join('') +
+      dots(234, 302) +
+      [274, 306, 338].map((x) => accentE(x, 305, 26, white, '#ffd875', 1, bold)).join('') +
+      '</g>'
+    : '<g class="output">' +
+      rect(747, 106, 402, 43, 8, c, 0.17) +
+      line('M762 127h18m-7 -7 7 7-7 7', c, 2.5) +
+      [802, 831, 860, 889].map((x) => accentE(x, 138, 26, white, '#ffd875', 1, bold)).join('') +
+      dots(928, 135) +
+      [967, 996, 1025].map((x) => accentE(x, 138, 26, white, '#ffd875', 1, bold)).join('') +
+      '</g>';
+  const divider = mobile ? line('M43 231H553', '#ffffff', 1, 0.12) : line('M733 75V152', '#ffffff', 1, 0.14);
+  const header = mobile
+    ? emblem(id, 28, 24, 54, c) +
+      text(96, 48, name, 32, white, bold + ' letter-spacing="-.8"') +
+      text(96, 76, sub, 21, '#e0edfe') +
+      merge(374, 42, 1.04) +
+      text(407, 60, 'Merged  #' + num, 22, '#ebd6ff', bold)
+    : emblem(id, 28, 32, 54, c) +
+      text(96, 56, name, 32, white, bold + ' letter-spacing="-.8"') +
+      text(96, 84, sub, 21, '#e0edfe') +
+      merge(35, 122, 1.04) +
+      text(68, 140, 'Merged  #' + num, 22, '#ebd6ff', bold);
+  const body =
+    fields(w, h, c) +
+    rect(0, 0, w, h, 0, '#070e18', 0.31) +
+    header +
+    chrome +
+    emojiIn +
+    emojiOut +
+    divider +
+    accentIn +
+    accentOut;
+  const css =
+    '.output{animation:resolve 5s ease-in-out infinite}.clipped{animation:clipFade 5s ease-in-out infinite}' +
+    '@keyframes resolve{0%,76%,100%{opacity:1}86%{opacity:.58;transform:translateY(3px)}}' +
+    '@keyframes clipFade{0%,76%,100%{opacity:1}86%{opacity:.55}}';
+  const title = 'Telegram Web K keeps emoji and accented letters whole in shortened search hints · Merged #' + num;
+  canvas(id + '-link' + (mobile ? '-mobile' : ''), title, w, h, body, paints(c), css, still, 24);
+}
 function tile([id, name, sub, repo, num, c], wide = false) {
   const w = wide ? 620 : 310,
     h = 113;
@@ -658,6 +852,8 @@ for (const project of projects.slice(0, 3))
 for (const project of projects) {
   if (project[0] === 'vue' || project[0] === 'excel') {
     for (const still of [false, true]) exampleCard(project, still);
+  } else if (project[0] === 'tweb') {
+    for (const mobile of [false, true]) for (const still of [false, true]) twebCard(project, mobile, still);
   } else tile(project);
 }
 const curved = projects.find(([id]) => id === 'curved');
@@ -983,6 +1179,7 @@ function bay(still) {
     [668, 354, 1.22],
     [205, 318, 0.65],
     [1116, 286, 0.57],
+    [480, 285, 0.56],
   ];
   const spots = projects.map((p, i) =>
     i < places.length ? places[i] : [190 + (((i - places.length) * 179) % 977), 383 - (i % 3) * 36, 0.63],

@@ -36,5 +36,6 @@
   ["avro", "fastavro", "Python", "fastavro/fastavro", 987, "#27bdb7"],
   ["curved", "Curved Text", "Matplotlib", "thiebes/curved-text", 93, "#e65a8a"],
   ["vue", "Vue", "Language Tools", "vuejs/language-tools", 6589, "#40d8a0"],
-  ["excel", "Excel MCP", "CSV export", "haris-musa/excel-mcp-server", 469, "#669cff"]
+  ["excel", "Excel MCP", "CSV export", "haris-musa/excel-mcp-server", 469, "#669cff"],
+  ["tweb", "Telegram", "Web K", "morethanwords/tweb", 814, "#2cc3ff"]
 ]
