@@ -9,7 +9,7 @@
 
 # I build developer tools and fix bugs upstream
 
-I’ve contributed fixes to **Telegram for macOS**, **Telegram Web K**, **Vue Language Tools** and **Excel MCP Server**. Here are a few you can see in action.
+I’ve contributed fixes to **Telegram for macOS**, **Telegram Web K**, **Vue Language Tools** and **Excel MCP Server**. The examples below link to the code and reviews.
 
 <p><a href="https://github.com/TelegramMessenger/telegram-macos/pull/9741"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px), (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 960px)" srcset="media/works/telegram-wide-still.svg" width="100%"><source media="(prefers-reduced-motion: reduce)" srcset="media/works/telegram-still.svg"><source media="(max-width: 640px), (min-width: 768px) and (max-width: 960px)" srcset="media/works/telegram-wide.svg" width="100%"><img src="media/works/telegram.svg" width="33.3%" align="top" alt="Telegram #9741 merged. Translations can reorder names and counts safely."></picture></a><a href="https://github.com/py-pdf/fpdf2/pull/2469"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px), (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 960px)" srcset="media/works/crop-wide-still.svg" width="100%"><source media="(prefers-reduced-motion: reduce)" srcset="media/works/crop-still.svg"><source media="(max-width: 640px), (min-width: 768px) and (max-width: 960px)" srcset="media/works/crop-wide.svg" width="100%"><img src="media/works/crop.svg" width="33.3%" align="top" alt="fpdf2 #2469 merged. Cropped images fill the frame without gaps."></picture></a><a href="https://github.com/visjs/vis-network/pull/2689"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px), (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 960px)" srcset="media/works/nodes-wide-still.svg" width="100%"><source media="(prefers-reduced-motion: reduce)" srcset="media/works/nodes-still.svg"><source media="(max-width: 640px), (min-width: 768px) and (max-width: 960px)" srcset="media/works/nodes-wide.svg" width="100%"><img src="media/works/nodes.svg" width="33.3%" align="top" alt="vis-network #2689 merged. “A” and “a” stay distinct in imported graphs."></picture></a></p>
 
@@ -26,19 +26,19 @@ I’ve contributed fixes to **Telegram for macOS**, **Telegram Web K**, **Vue La
 Each lantern represents a merged pull request. [See how the scene is drawn](studio/draw.cjs)
 
 <details>
-<summary><strong>All 12 fixes and links to releases</strong></summary>
+<summary><strong>All 12 fixes and links to published versions</strong></summary>
 
 | Project | What changed |
 | --- | --- |
 | [Telegram Web K #814](https://github.com/morethanwords/tweb/pull/814) | Kept emoji and accented letters whole in the shortened search hint when search returns no results. |
-| [Vue Language Tools #6589](https://github.com/vuejs/language-tools/pull/6589) | Fixed template type checking for computed keys and object defaults in `v-for` loops. |
-| [Excel MCP Server #469](https://github.com/haris-musa/excel-mcp-server/pull/469) | Made formatted CSV exports respect cell types and the workbook’s date system. [The maintainer extended the fix](https://github.com/haris-musa/excel-mcp-server/pull/469/commits/32f634f6b52dc84f053beb9f2e40ef3ec693b98c) to cover more formats. |
+| [Vue Language Tools #6589](https://github.com/vuejs/language-tools/pull/6589) | Fixed template type checking for computed keys and object defaults in `v-for` loops. Available in the [4.0.0-alpha.23 prerelease](https://www.npmjs.com/package/@vue/content-mapper/v/4.0.0-alpha.23). |
+| [Excel MCP Server #469](https://github.com/haris-musa/excel-mcp-server/pull/469) | Made formatted CSV exports respect cell types and the workbook’s date system. [The maintainer extended the fix](https://github.com/haris-musa/excel-mcp-server/pull/469/commits/32f634f6b52dc84f053beb9f2e40ef3ec693b98c) to cover more formats. Shipped in [v2.6.7](https://github.com/haris-musa/excel-mcp-server/releases/tag/v2.6.7). |
 | [Telegram for macOS #9741](https://github.com/TelegramMessenger/telegram-macos/pull/9741) | The translation planner rejects incompatible placeholders while allowing translators to reorder arguments. |
-| [Curved Text #93](https://github.com/thiebes/curved-text/pull/93) | Fixed overlapping letters after a font change in Matplotlib 3.11. [The maintainer confirmed](https://github.com/thiebes/curved-text/pull/93#pullrequestreview-6583346727) the fix and checked that 27 gallery images stayed byte-for-byte identical. |
+| [Curved Text #93](https://github.com/thiebes/curved-text/pull/93) | Fixed overlapping letters after a font change in Matplotlib 3.11. [The maintainer confirmed](https://github.com/thiebes/curved-text/pull/93#pullrequestreview-6583346727) the fix and checked that 27 gallery images stayed byte-for-byte identical. Shipped in [v0.9.2](https://github.com/thiebes/curved-text/releases/tag/v0.9.2). |
 | [vis-network #2689](https://github.com/visjs/vis-network/pull/2689) | Fixed DOT imports so `DiGraph` and `NODE` work while node IDs `A` and `a` stay distinct. Shipped in [v10.3.22](https://github.com/visjs/vis-network/releases/tag/v10.3.22). |
 | [Planning with Files #438](https://github.com/OthmanAdi/planning-with-files/pull/438) | Fixed Git Bash hooks that missed Python when a WindowsApps alias came first on `PATH`. Shipped in [v3.37.3](https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.3). |
 | [fpdf2 #2469](https://github.com/py-pdf/fpdf2/pull/2469) | Fixed SVG `slice` cropping. A square image now fills a 100 × 50 frame without leaving blank margins. [Contributor credit](https://github.com/py-pdf/fpdf2/pull/2516). |
-| [pytest-check #246](https://github.com/okken/pytest-check/pull/246) | A test and its worker threads now share one limit for failure details. [Maintainer’s follow-up](https://github.com/okken/pytest-check/pull/246#issuecomment-8271798661). |
+| [pytest-check #246](https://github.com/okken/pytest-check/pull/246) | A test and its worker threads now share one limit for failure details. [Maintainer’s follow-up](https://github.com/okken/pytest-check/pull/246#issuecomment-8271798661). Shipped in [3.3.0](https://github.com/okken/pytest-check/releases/tag/3.3.0). |
 | [fastavro #987](https://github.com/fastavro/fastavro/pull/987) | Fixed mypy errors when using `fastavro.reader` and its aliases in type annotations. |
 | [Translate Toolkit #6893](https://github.com/translate/translate/pull/6893) | Added `resx2po --monolingual` so a resource like `InsertCard` keeps the same translation key across languages. |
 | [eslint-plugin-lit #293](https://github.com/43081j/eslint-plugin-lit/pull/293) | Fixed false positives on static HTML tag names. Mutable tags still trigger the rule. |
@@ -68,7 +68,7 @@ Each lantern represents a merged pull request. [See how the scene is drawn](stud
   </picture>
 </a>
 
-[Edit this film](https://kami-io.github.io/patchfilm/#lit) · [Check the two runs](https://github.com/kami-io/patchfilm/tree/main/examples#one-button-two-false-positives) · [Read the transcript](https://github.com/kami-io/patchfilm/blob/v1.4.0/examples/lit.md)
+[Edit this film](https://kami-io.github.io/patchfilm/#lit) · [Check the two runs](https://github.com/kami-io/patchfilm/tree/main/examples#one-button-two-false-positives) · [Read the transcript](https://github.com/kami-io/patchfilm/blob/v1.5.1/examples/lit.md) · [Download the offline editor](https://github.com/kami-io/patchfilm/releases/latest/download/patchfilm.html)
 
 **[Before You PR](https://github.com/kami-io/before-you-pr)** includes four agent skills that also run from the command line. [Test Delta](https://github.com/kami-io/before-you-pr/tree/main/skills/test-delta) catches a missing test even when the total stays the same. [Review Drift](https://github.com/kami-io/before-you-pr/tree/main/skills/review-drift) flags files that changed after review.
 
@@ -79,4 +79,4 @@ Each lantern represents a merged pull request. [See how the scene is drawn](stud
   </picture>
 </a>
 
-[Run the offline demo](https://github.com/kami-io/before-you-pr#try-it-offline) · [Explore all four skills](https://github.com/kami-io/before-you-pr/tree/main/skills) · [Watch the walkthrough](https://github.com/kami-io/before-you-pr/blob/main/media/demo.mp4)
+[Run the offline demo](https://github.com/kami-io/before-you-pr#try-it-offline) · [Explore all four skills](https://github.com/kami-io/before-you-pr/tree/main/skills) · [Download the skills](https://github.com/kami-io/before-you-pr/releases/latest) · [Watch the walkthrough](https://github.com/kami-io/before-you-pr/blob/main/media/demo.mp4)
