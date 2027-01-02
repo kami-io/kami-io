@@ -38,5 +38,6 @@
   ["curved", "Curved Text", "Matplotlib", "thiebes/curved-text", 93, "#e65a8a"],
   ["vue", "Vue", "Language Tools", "vuejs/language-tools", 6589, "#40d8a0"],
   ["excel", "Excel MCP", "CSV export", "haris-musa/excel-mcp-server", 469, "#669cff"],
-  ["tweb", "Telegram", "Web K", "morethanwords/tweb", 814, "#2cc3ff"]
+  ["tweb", "Telegram", "Web K", "morethanwords/tweb", 814, "#2cc3ff"],
+  ["hours", "opening_hours.js", "Local time", "opening-hours/opening_hours.js", 776, "#ffaf48"]
 ]

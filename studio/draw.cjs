@@ -379,6 +379,11 @@ function emblem(id, x, y, side, color) {
       fill('M32 26L43 35V54L32 43Z', '#65dbff'),
     translate:
       text(22, 33, 'A', 29, white, center + ' ' + bold) + text(42, 49, '文', 26, white, center + ' ' + bold),
+    hours:
+      circle(32, 32, 24, '#11152c') +
+      seq(12, (i) => g('rotate(' + i * 30 + ' 32 32)', line('M32 11V15', white, 2, 0.68))) +
+      line('M25 20L32 32V15', '#ffdb8d', 3, 1, 'stroke-linecap="round"') +
+      circle(32, 32, 2.5, white),
     avro: seq(3, (i) => fill('M11 ' + (19 + i * 11) + 'l21 -10 21 10 -21 10Z', white, 1 - i * 0.22)),
     curved:
       line('M9 49Q32 24 55 49', white, 2.5) +
@@ -852,6 +857,53 @@ function twebCard([id, name, sub, , num, c], mobile, still) {
   const title = 'Telegram Web K keeps emoji and accented letters whole in shortened search hints · Merged #' + num;
   canvas(id + '-link' + (mobile ? '-mobile' : ''), title, w, h, body, paints(c), css, still, 24);
 }
+// The last hour of a 25-hour day is visible up to local midnight.
+function hoursCard([id, name, sub, , num, c], mobile, still) {
+  const w = mobile ? 596 : 1192,
+    h = mobile ? 356 : 190;
+  const header =
+    emblem(id, 28, mobile ? 24 : 34, 54, c) +
+    text(96, mobile ? 48 : 58, name, 29, white, bold + ' letter-spacing="-.8"') +
+    text(96, mobile ? 76 : 86, sub, 21, '#e0edfe') +
+    merge(mobile ? 374 : 35, mobile ? 42 : 122, 1.04) +
+    text(mobile ? 407 : 68, mobile ? 60 : 140, 'Merged  #' + num, 22, '#ebd6ff', bold);
+  const gold = '#ffdb8d';
+  const night =
+    circle(0, 0, 45, '#778dff', 0.1) +
+    fill('M-3 -28A29 29 0 1 0 29 7A27 27 0 0 1 -3 -28', gold) +
+    shine(18, -16, 8) + shine(34, -26, 4) + shine(-34, 21, 4);
+  const title = 'The last hour stays visible';
+  const day = 'Berlin · 27 Oct 2019 · 25-hour day';
+  const caption = mobile
+    ? g('translate(85 158) scale(.85)', night) +
+      text(145, 149, title, 28, white, bold) +
+      text(145, 184, day, 22, '#c6d1ed')
+    : g('translate(396 94)', night) +
+      text(460, 87, title, 26, white, bold) +
+      text(460, 119, day, 20, '#c6d1ed');
+  const step = mobile ? 146 : 101;
+  const bar =
+    rect(0, -6, step * 3, 12, 6, '#363952') +
+    rect(step * 2, -13, step, 26, 8, c, 0.2, 'class="glow"') +
+    rect(step * 2, -6, step, 12, 6, c) +
+    text(step * 2.5, -26, 'Open', 22, gold, center + ' ' + bold) +
+    ['21:00', '22:00', '23:00', '00:00'].map((hour, i) =>
+      circle(i * step, 0, i < 2 ? 5 : 8, '#11152c', 1,
+        'stroke="' + (i < 2 ? '#8996bd' : gold) + '" stroke-width="3"') +
+      text(i * step, 40, hour, mobile ? 23 : 20, i < 2 ? '#bec7de' : white, center),
+    ).join('');
+  const panel = mobile ? [28, 96, 540, 234] : [332, 26, 832, 136];
+  const body =
+    fields(w, h, c) +
+    rect(0, 0, w, h, 0, '#111126', 0.42) +
+    header +
+    rect(...panel, 16, '#0b1027', 0.93, 'stroke="#fff" stroke-opacity=".22"') +
+    caption +
+    g(mobile ? 'translate(79 271)' : 'translate(806 98)', bar);
+  const css = '.glow{animation:lastHour 2.8s ease-in-out infinite alternate}@keyframes lastHour{to{opacity:.48}}';
+  canvas(id + '-link' + (mobile ? '-mobile' : ''), name + ' · ' + title + ' · Merged #' + num,
+    w, h, body, paints(c), css, still, 24);
+}
 function tile([id, name, sub, repo, num, c], wide = false) {
   const w = wide ? 620 : 310,
     h = 113;
@@ -932,6 +984,8 @@ for (const project of projects) {
     for (const still of [false, true]) exampleCard(project, still);
   } else if (project[0] === 'tweb') {
     for (const mobile of [false, true]) for (const still of [false, true]) twebCard(project, mobile, still);
+  } else if (project[0] === 'hours') {
+    for (const mobile of [false, true]) for (const still of [false, true]) hoursCard(project, mobile, still);
   } else tile(project);
 }
 const curved = projects.find(([id]) => id === 'curved');
@@ -1259,6 +1313,7 @@ function bay(still) {
     [1116, 286, 0.57],
     [480, 285, 0.56],
     [962, 277, 0.68],
+    [345, 324, 0.62],
   ];
   const spots = projects.map((p, i) =>
     i < places.length ? places[i] : [190 + (((i - places.length) * 179) % 977), 383 - (i % 3) * 36, 0.63],

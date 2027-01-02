@@ -15,7 +15,7 @@ My fixes have landed in **Google’s BudouX**, **Telegram for macOS**, **Telegra
 
 One missing `</p>` split a Japanese phrase across two lines. [Resize the text to see the BudouX fix](https://kami-io.github.io/patchfilm/examples/budoux/).
 
-## 13 merged PRs in 13 projects
+## 14 merged PRs in 14 projects
 
 <p><a href="https://github.com/morethanwords/tweb/pull/814"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px), (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 960px)" srcset="media/works/tweb-link-mobile-still.svg" width="100%"><source media="(prefers-reduced-motion: reduce)" srcset="media/works/tweb-link-still.svg"><source media="(max-width: 640px), (min-width: 768px) and (max-width: 960px)" srcset="media/works/tweb-link-mobile.svg" width="100%"><img src="media/works/tweb-link.svg" width="100%" align="top" alt="Telegram Web K #814 merged. Shortened search hints keep emoji and accented letters whole when search returns no results."></picture></a></p>
 
@@ -23,15 +23,18 @@ One missing `</p>` split a Japanese phrase across two lines. [Resize the text to
 
 <p><a href="https://github.com/OthmanAdi/planning-with-files/pull/438"><picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 960px)" srcset="media/works/planning-link.svg" width="50%"><img src="media/works/planning-link.svg" width="33.3%" align="top" alt="Planning with Files merged #438"></picture></a><a href="https://github.com/thiebes/curved-text/pull/93"><picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 960px)" srcset="media/works/curved-link.svg" width="50%"><img src="media/works/curved-link.svg" width="33.3%" align="top" alt="Curved Text merged #93"></picture></a><a href="https://github.com/fastavro/fastavro/pull/987"><picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 960px)" srcset="media/works/avro-link.svg" width="50%"><img src="media/works/avro-link.svg" width="33.3%" align="top" alt="fastavro merged #987"></picture></a><a href="https://github.com/okken/pytest-check/pull/246"><picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 960px)" srcset="media/works/check-link.svg" width="50%"><img src="media/works/check-link.svg" width="33.3%" align="top" alt="pytest-check merged #246"></picture></a><a href="https://github.com/translate/translate/pull/6893"><picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 960px)" srcset="media/works/translate-link.svg" width="50%"><img src="media/works/translate-link.svg" width="33.3%" align="top" alt="Translate Toolkit merged #6893"></picture></a><a href="https://github.com/43081j/eslint-plugin-lit/pull/293"><picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 960px)" srcset="media/works/lit-link.svg" width="50%"><img src="media/works/lit-link.svg" width="33.3%" align="top" alt="ESLint · Lit merged #293"></picture></a></p>
 
-<p><a href="https://github.com/pulls?q=is%3Apr+author%3Akami-io+is%3Amerged+is%3Apublic+-user%3Akami-io+-repo%3ABread7Team%2FGrippaNN-3"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/works/festival-still.svg"><img src="media/works/festival.svg" width="100%" align="top" alt="Thirteen lanterns float past a torii gate at dusk, one for each merged pull request."></picture></a></p>
+<p><a href="https://github.com/opening-hours/opening_hours.js/pull/776"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px), (prefers-reduced-motion: reduce) and (min-width: 768px) and (max-width: 960px)" srcset="media/works/hours-link-mobile-still.svg" width="100%"><source media="(prefers-reduced-motion: reduce)" srcset="media/works/hours-link-still.svg"><source media="(max-width: 640px), (min-width: 768px) and (max-width: 960px)" srcset="media/works/hours-link-mobile.svg" width="100%"><img src="media/works/hours-link.svg" width="100%" align="top" alt="opening_hours.js #776 merged. On the day the clocks go back in Berlin, the weekly schedule now shows the last hour before midnight."></picture></a></p>
+
+<p><a href="https://github.com/pulls?q=is%3Apr+author%3Akami-io+is%3Amerged+is%3Apublic+-user%3Akami-io+-repo%3ABread7Team%2FGrippaNN-3"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/works/festival-still.svg"><img src="media/works/festival.svg" width="100%" align="top" alt="Fourteen lanterns float past a torii gate at dusk, one for each merged pull request."></picture></a></p>
 
 One lantern for each merged pull request. [How I draw the scene](studio#lanterns)
 
 <details>
-<summary><strong>All 13 fixes and links to published versions</strong></summary>
+<summary><strong>All 14 fixes and links to published versions</strong></summary>
 
 | Project | What changed |
 | --- | --- |
+| [opening_hours.js #776](https://github.com/opening-hours/opening_hours.js/pull/776) | Ended each row at local midnight so the weekly schedule no longer repeats entries in spring or hides the last hour in autumn. |
 | [Google BudouX #1640](https://github.com/google/budoux/pull/1640) | Kept Japanese text wrapping at phrase boundaries after an `<hr>` when the preceding paragraph omits its closing tag. |
 | [Telegram Web K #814](https://github.com/morethanwords/tweb/pull/814) | Kept emoji and accented letters whole in the shortened search hint when search returns no results. |
 | [Vue Language Tools #6589](https://github.com/vuejs/language-tools/pull/6589) | Fixed template type checking for computed keys and object defaults in `v-for` loops. Available in the [4.0.0-alpha.23 prerelease](https://www.npmjs.com/package/@vue/content-mapper/v/4.0.0-alpha.23). |
