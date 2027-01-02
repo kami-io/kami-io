@@ -340,6 +340,12 @@ function emblem(id, x, y, side, color) {
     fill('M9 29L54 11Q57 10 56 15L49 50Q48 54 44 51L30 40L23 46L22 36L46 18L18 33L10 32Q6 31 9 29', '#fff') +
     fill('M22 36L46 18L28 38L23 46Z', '#b7ddfb');
   const labels = {
+    budoux:
+      circle(32, 32, 31.7, '#fff') +
+      line('M15.9 23.7A18.1 18.1 0 0 1 44.6 19', '#ea4335', 8.5) +
+      line('M15.9 40.3A18.1 18.1 0 0 1 16.3 23', '#fbbc04', 8.5) +
+      line('M43.2 46.2A18.1 18.1 0 0 1 15.6 39.6', '#34a853', 8.5) +
+      fill('M32 28H53Q55 41 45.6 49.6L39.8 43Q44.4 40.3 44.9 36.3H32Z', '#4285f4'),
     vue:
       fill('M3 9H16L32 36L48 9H61L32 58Z', '#48e4ae') +
       fill('M16 9H26L32 19L38 9H48L32 36Z', '#aec4e4'),
@@ -382,7 +388,7 @@ function emblem(id, x, y, side, color) {
   };
   return g(
     'translate(' + x + ' ' + y + ') scale(' + n(side / 64) + ')',
-    (id === 'telegram' || id === 'tweb' || id === 'vue'
+    (id === 'telegram' || id === 'tweb' || id === 'vue' || id === 'budoux'
       ? ''
       : rect(1, 1, 62, 62, 16, 'url(#badge)', 1, 'stroke="#ffffff" stroke-opacity=".35"')) + labels[id],
   );
@@ -491,13 +497,85 @@ const motion = [
   '@keyframes frameZoom{0%,10%,76%,100%{transform:scale(1)}34%,47%{transform:scale(.49)}}',
   '@keyframes lit{0%{opacity:.23}100%{opacity:1}}@keyframes wire{to{stroke-dashoffset:-183}}',
 ].join('');
+// The text after the horizontal rule in google/budoux#1640 is 明日は雨です。
+// Draw each phrase as a unit so the example also works without Japanese fonts.
+function budoux() {
+  const ink = (x, y, d) =>
+    g('translate(' + x + ' ' + y + ')', line(d, '#fffdf3', 2.45, 1, 'stroke-linecap="round" stroke-linejoin="round"'));
+  const subject =
+    ink(0, 0, 'M2 4H11V22H2ZM2 13H11M12 27Q16 23 16 15V3H26V25Q26 28 21 27M16 11H26M16 18H26') +
+    ink(35, 0, 'M5 3H24V26H5ZM5 14H24') +
+    ink(70, 0, 'M5 4Q1 19 5 26L8 20M12 11Q19 11 26 10M21 4V22C21 29 10 26 13 22Q17 17 26 24');
+  const weather =
+    ink(0, 0, 'M1 3H27M3 27V9H26V25Q26 28 22 27M15 4V26M7 14L10 16M7 21L10 23M19 14L22 16M19 21L22 23') +
+    ink(35, 0, 'M2 7Q16 5 26 5C13 5 5 24 22 26M20 12L23 16M24 10L27 14') +
+    ink(70, 0, 'M1 9L27 8M18 3V16C18 23 8 20 11 14C14 9 25 20 12 27') +
+    g('translate(106 22)', circle(0, 0, 3.8, 'none', 1, 'stroke="#fffdf3" stroke-width="2.5"'));
+  const drops = seq(38, (i) =>
+    line(
+      'M' + (14 + n(310 * rnd())) + ' ' + (66 + n(160 * rnd())) + 'l-5 15',
+      '#c9e6ff',
+      0.9 + (i % 3) / 3,
+      n(0.12 + rnd() * 0.47),
+      'class="rain" style="animation-delay:-' + n(1.7 * rnd()) + 's"',
+    ),
+  );
+  // A paper parasol seen from above. Its ribs meet at the raised tip.
+  const point = (i, radius = 1) => {
+    const t = (i * Math.PI) / 12;
+    return n(cos(t) * 81 * radius) + ' ' + n(sin(t) * 53 * radius);
+  };
+  const canopy = seq(24, (i) =>
+    fill('M0 -15L' + point(i) + 'L' + point(i + 1) + 'Z', 'url(#paper)') +
+    line('M' + point(i) + 'L' + point(i + 1), '#ffcf80', 1.8, 0.94) +
+    line('M' + point(i, 0.88) + 'L' + point(i + 1, 0.88), '#ffd28b', 2.5, 0.96) +
+    line('M' + point(i, 0.81) + 'L' + point(i + 1, 0.81), '#5f1614', 1, 0.86) +
+    line('M0 -15L' + point(i, 1.04), '#601722', 1.65, 0.83) +
+    line('M0 -15L' + point(i + 0.12), '#fed68e', 0.9, 0.5),
+  );
+  const parasol = g(
+    'translate(260 145) rotate(24)',
+    line('M0 0V94', '#562b30', 8) +
+    line('M-2 0V94', '#ffbc68', 2.2) +
+    canopy +
+    circle(0, -15, 11, '#6d132c') +
+    circle(0, -15, 7, '#ffd377') +
+    circle(0, -15, 4, '#842226'),
+  );
+  const page =
+    rect(24, 86, 185, 143, 17, '#090e28', 0.94, 'stroke="#bbb8ff" stroke-opacity=".6"') +
+    line('M41 110H85 M149 110H192', '#6971a7', 1.6) +
+    text(117, 115, '&lt;hr&gt;', 17, '#c6caff', center + ' ' + bold) +
+    rect(38, 127, 122, 42, 8, '#45439c', 0.79) +
+    g('translate(51 133)', subject) +
+    '<g class="phrase">' +
+    rect(38, 176, 144, 42, 8, '#15617d', 0.9) +
+    g('translate(51 182)', weather) +
+    '</g>' +
+    line('M190 139V149Q190 157 183 157H170L177 150M170 157L177 164', '#79f7e9', 3, 1, 'stroke-linecap="round"');
+  return (
+    grad('paper', [['#ffab62'], ['#ff4e3e', 1, 0.46], ['#b91239']]) +
+    circle(275, 136, 97, 'url(#halo)') +
+    drops +
+    parasol +
+    page +
+    shine(232, 85, 6, '#fff2ca') +
+    shine(316, 211, 8, '#ffc785')
+  );
+}
+
+const rainfall = [
+  '.rain{animation:fall 1.7s linear infinite}.phrase{animation:wrap 5.2s ease-out infinite}',
+  '@keyframes fall{0%{transform:translate(5px,-15px);opacity:0}25%,65%{opacity:.42}100%{transform:translate(-5px,15px);opacity:0}}',
+  '@keyframes wrap{0%,6%,100%{transform:translate(10px,-2px);opacity:.69}19%,92%{transform:translate(0,0);opacity:1}}',
+].join('');
 function featured([id, name, sub, repo, num, c, a, b], wide, still) {
   seed = 67;
   const w = wide ? 682 : 374,
     h = wide ? 234 : 375;
   const x = wide ? 335 : 27,
     y = wide ? 32 : 27;
-  const art = { telegram, nodes: graph, crop: fuji }[id]();
+  const art = { budoux, telegram, nodes: graph, crop: fuji }[id]();
   const label = name === 'Telegram' ? 'for macOS' : sub;
   const picture = g(wide ? 'translate(-6 -27) scale(.93)' : 'translate(7 9)', art);
   const badgeY = wide ? 201 : 341;
@@ -532,7 +610,7 @@ function featured([id, name, sub, repo, num, c, a, b], wide, still) {
         ['#408aea', 0.58],
         ['#172758', 0.1],
       ]),
-    motion,
+    id === 'budoux' ? rainfall : motion,
     still,
     29,
   );
@@ -847,7 +925,7 @@ function quote(id, c, lines, owner, project) {
     text(w - 34, 181, project, 20, '#e2e8f1', 'text-anchor="end"');
   canvas(id + '-quote', lines.join(' ') + ' · ' + owner, w, h, body, paints(c), '', false, 26);
 }
-for (const project of projects.slice(0, 3))
+for (const project of projects.slice(0, 4))
   for (const wide of [false, true]) for (const still of [false, true]) featured(project, wide, still);
 for (const project of projects) {
   if (project[0] === 'vue' || project[0] === 'excel') {
@@ -1180,6 +1258,7 @@ function bay(still) {
     [205, 318, 0.65],
     [1116, 286, 0.57],
     [480, 285, 0.56],
+    [962, 277, 0.68],
   ];
   const spots = projects.map((p, i) =>
     i < places.length ? places[i] : [190 + (((i - places.length) * 179) % 977), 383 - (i % 3) * 36, 0.63],
